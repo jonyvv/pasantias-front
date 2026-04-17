@@ -1,9 +1,21 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AdminGuard } from './core/guards/admin.guard';
+import { AuthGuard } from './core/guards/auth.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth/login', pathMatch: 'full' },
   { path: 'auth', loadChildren: () => import('./modules/auth/auth.module').then((m) => m.AuthModule) },
+  {
+    path: 'users',
+    canActivate: [AuthGuard],
+    loadChildren: () => import('./modules/users/users.module').then((m) => m.UsersModule)
+  },
+  {
+    path: 'products',
+    canActivate: [AdminGuard],
+    loadChildren: () => import('./modules/products/products.module').then((m) => m.ProductsModule)
+  },
   { path: '**', redirectTo: 'auth/login' }
 ];
 

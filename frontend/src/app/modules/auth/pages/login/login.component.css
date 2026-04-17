@@ -121,8 +121,30 @@
   font-weight: 600;
 }
 
+.login-footer {
+  margin: 24px 0 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.login-footer a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
 mat-form-field {
   width: 100%;
+}
+
+:host ::ng-deep .mat-mdc-form-field .mdc-text-field__input,
+:host ::ng-deep .mat-mdc-form-field input.mat-mdc-input-element {
+  letter-spacing: normal;
+  word-spacing: normal;
 }
 
 @media (max-width: 960px) {

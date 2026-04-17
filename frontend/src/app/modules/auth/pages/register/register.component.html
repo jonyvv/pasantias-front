@@ -1,1 +1,96 @@
-<p>register works!</p>
+<div class="register-page">
+  <div class="register-shell">
+    <section class="register-panel">
+      <div class="register-card">
+        <div class="register-card-header">
+          <span class="register-eyebrow">ICONO</span>
+          <h1>Crear tu cuenta</h1>
+          <p>Sumate al entorno de gestión de ICONO y accedé a una experiencia de trabajo simple, segura y profesional.</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre</mat-label>
+            <input matInput type="text" formControlName="name" />
+            <mat-error *ngIf="registerForm.controls.name.hasError('required')">
+              El nombre es obligatorio
+            </mat-error>
+            <mat-error *ngIf="registerForm.controls.name.hasError('minlength')">
+              Ingresá al menos 3 caracteres
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" />
+            <mat-error *ngIf="registerForm.controls.email.hasError('required')">
+              El email es obligatorio
+            </mat-error>
+            <mat-error *ngIf="registerForm.controls.email.hasError('email')">
+              Formato de email inválido
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Contraseña</mat-label>
+            <input matInput type="password" formControlName="password" />
+            <mat-error *ngIf="registerForm.controls.password.hasError('required')">
+              La contraseña es obligatoria
+            </mat-error>
+            <mat-error *ngIf="registerForm.controls.password.hasError('minlength')">
+              Debe tener al menos 8 caracteres
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Confirmar contraseña</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" />
+            <mat-error *ngIf="registerForm.controls.confirmPassword.hasError('required')">
+              Confirmá tu contraseña
+            </mat-error>
+            <mat-error *ngIf="passwordsDoNotMatch">
+              Las contraseñas no coinciden
+            </mat-error>
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="registerForm.invalid || loading"
+          >
+            {{ loading ? 'Registrando...' : 'Crear cuenta' }}
+          </button>
+        </form>
+
+        <p class="register-footer">
+          ¿Ya formás parte de ICONO?
+          <a routerLink="/auth/login">Iniciá sesión</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="register-brand">
+      <div class="brand-badge">Bienvenido a ICONO</div>
+      <h2>Una plataforma pensada para equipos que trabajan con claridad, orden y confianza.</h2>
+      <p>
+        Registrate para acceder al panel de administración de ICONO y gestionar la información clave de forma centralizada.
+      </p>
+
+      <div class="brand-notes">
+        <div class="note">
+          <strong>Gestión unificada</strong>
+          <span>Usuarios, procesos y operaciones organizados en un solo lugar.</span>
+        </div>
+        <div class="note">
+          <strong>Acceso seguro</strong>
+          <span>Tu cuenta te permite ingresar a un entorno diseñado para proteger la información del equipo.</span>
+        </div>
+        <div class="note">
+          <strong>Experiencia profesional</strong>
+          <span>Una interfaz clara para acompañar el crecimiento y la operación diaria de la empresa.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

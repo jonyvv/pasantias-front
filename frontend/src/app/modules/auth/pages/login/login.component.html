@@ -1,25 +1,25 @@
 <div class="login-page">
   <div class="login-shell">
     <section class="login-brand">
-      <div class="brand-badge">Panel Administrativo</div>
-      <h1>Gestiona usuarios y productos desde un solo lugar</h1>
+      <div class="brand-badge">ICONO</div>
+      <h1>Impulsamos equipos que trabajan con orden, confianza y vision.</h1>
       <p>
-        Accedé al sistema interno para administrar la operación, supervisar datos
-        y trabajar con control de acceso seguro.
+        Ingresa a la plataforma de ICONO y accede a un entorno pensado para organizar tareas,
+        acompanar procesos y centralizar la informacion importante.
       </p>
 
       <div class="brand-points">
         <div class="point">
-          <strong>Seguridad</strong>
-          <span>Autenticación con JWT y control de roles.</span>
+          <strong>Trabajo conectado</strong>
+          <span>Todo el equipo accede a la informacion desde un mismo espacio.</span>
         </div>
         <div class="point">
-          <strong>Gestión centralizada</strong>
-          <span>Usuarios, productos y operaciones en una sola plataforma.</span>
+          <strong>Gestion clara</strong>
+          <span>Procesos, personas y operaciones organizados con una experiencia simple.</span>
         </div>
         <div class="point">
-          <strong>Escalabilidad</strong>
-          <span>Estructura preparada para crecer por módulos.</span>
+          <strong>Crecimiento profesional</strong>
+          <span>Una plataforma preparada para acompanar la evolucion de ICONO.</span>
         </div>
       </div>
     </section>
@@ -27,8 +27,8 @@
     <section class="login-panel">
       <div class="login-card">
         <div class="login-card-header">
-          <h2>Iniciar sesión</h2>
-          <p>Ingresá tus credenciales para continuar</p>
+          <h2>Iniciar sesion</h2>
+          <p>Accede con tu cuenta para continuar en la plataforma de ICONO.</p>
         </div>
 
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
@@ -39,24 +39,28 @@
               El email es obligatorio
             </mat-error>
             <mat-error *ngIf="loginForm.controls.email.hasError('email')">
-              Formato de email inválido
+              Formato de email invalido
             </mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>Contraseña</mat-label>
+            <mat-label>Contrasena</mat-label>
             <input matInput type="password" formControlName="password" />
             <mat-error *ngIf="loginForm.controls.password.hasError('required')">
-              La contraseña es obligatoria
+              La contrasena es obligatoria
             </mat-error>
           </mat-form-field>
 
-          <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
-            Ingresar
+          <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid || loading">
+            {{ loading ? 'Ingresando...' : 'Ingresar' }}
           </button>
         </form>
+
+        <p class="login-footer">
+          Todavia no tenes cuenta?
+          <a routerLink="/auth/register">Registrate</a>
+        </p>
       </div>
     </section>
   </div>
 </div>
-

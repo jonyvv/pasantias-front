@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { AuthResponse, LoginRequest, User } from '../models/user';
+import { AuthResponse, LoginRequest, RegisterRequest, User } from '../models/user';
+import { TokenService } from './token.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,34 +12,50 @@ export class AuthService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private tokenService: TokenService
+  ) {}
+
+  register(data: RegisterRequest) {
+    return this.http.post<AuthResponse>(`${environment.apiUrl}/auth/register`, data).pipe(
+      tap((response) => this.setSession(response))
+    );
+  }
 
   login(data: LoginRequest) {
     return this.http.post<AuthResponse>(`${environment.apiUrl}/auth/login`, data).pipe(
-      tap((response) => {
-        localStorage.setItem('accessToken', response.tokens.access.token);
-        localStorage.setItem('refreshToken', response.tokens.refresh.token);
-        localStorage.setItem('user', JSON.stringify(response.user));
-        this.currentUserSubject.next(response.user);
-      })
+      tap((response) => this.setSession(response))
     );
   }
 
   logout() {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('user');
+    this.tokenService.clear();
     this.currentUserSubject.next(null);
   }
 
   loadUserFromStorage() {
-    const user = localStorage.getItem('user');
+    const user = this.tokenService.getUser();
     if (user) {
       this.currentUserSubject.next(JSON.parse(user));
     }
   }
 
   getToken(): string | null {
-    return localStorage.getItem('accessToken');
+    return this.tokenService.getAccessToken();
+  }
+
+  isAuthenticated(): boolean {
+    return !!this.getToken();
+  }
+
+  getCurrentUser(): User | null {
+    return this.currentUserSubject.value;
+  }
+
+  private setSession(response: AuthResponse): void {
+    this.tokenService.setTokens(response.tokens.access.token, response.tokens.refresh.token);
+    this.tokenService.setUser(JSON.stringify(response.user));
+    this.currentUserSubject.next(response.user);
   }
 }
