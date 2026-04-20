@@ -1,0 +1,6 @@
+.dialog-form {
+  display: grid;
+  gap: 16px;
+  min-width: min(100%, 520px);
+  padding-top: 8px;
+}

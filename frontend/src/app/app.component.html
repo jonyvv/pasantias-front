@@ -10,6 +10,7 @@
       <nav class="app-nav">
         <a *ngIf="user.role === 'admin'" routerLink="/users" routerLinkActive="active">Usuarios</a>
         <a routerLink="/profile" routerLinkActive="active">Mi perfil</a>
+        <a *ngIf="user.role === 'admin'" routerLink="/products" routerLinkActive="active">Productos</a>
       </nav>
 
       <div class="user-summary">
