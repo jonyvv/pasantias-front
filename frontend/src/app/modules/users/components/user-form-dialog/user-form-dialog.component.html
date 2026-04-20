@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="userForm" class="dialog-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="userForm.controls.name.hasError('required')">El nombre es obligatorio</mat-error>
+      <mat-error *ngIf="userForm.controls.name.hasError('minlength')">Ingresa al menos 3 caracteres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" />
+      <mat-error *ngIf="userForm.controls.email.hasError('required')">El email es obligatorio</mat-error>
+      <mat-error *ngIf="userForm.controls.email.hasError('email')">El email no es valido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Rol</mat-label>
+      <mat-select formControlName="role">
+        <mat-option value="admin">Admin</mat-option>
+        <mat-option value="user">User</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-slide-toggle formControlName="isEmailVerified" [disabled]="data.mode === 'edit'">
+      Email verificado
+    </mat-slide-toggle>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ data.mode === 'create' ? 'Contrasena' : 'Nueva contrasena (opcional)' }}</mat-label>
+      <input matInput type="password" formControlName="password" />
+      <mat-error *ngIf="userForm.controls.password.hasError('required')">La contrasena es obligatoria</mat-error>
+      <mat-error *ngIf="userForm.controls.password.hasError('minlength')">Debe tener al menos 8 caracteres</mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close type="button">Cancelar</button>
+  <button mat-raised-button color="primary" type="button" (click)="onSubmit()" [disabled]="userForm.invalid || loading">
+    {{ loading ? 'Guardando...' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>

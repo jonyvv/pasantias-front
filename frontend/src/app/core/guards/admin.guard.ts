@@ -28,6 +28,6 @@ export class AdminGuard implements CanActivate {
       return true;
     }
 
-    return this.router.createUrlTree(['/auth/login']);
+    return this.router.createUrlTree(['/profile']);
   }
 }

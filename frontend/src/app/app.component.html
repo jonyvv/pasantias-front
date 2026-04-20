@@ -1,2 +1,33 @@
+<ng-container *ngIf="currentUser$ | async as user; else publicLayout">
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <div class="brand-block">
+        <span class="brand-kicker">ICONO</span>
+        <h1>Panel tecnico</h1>
+        <p>Gestiona usuarios y mantene tu perfil desde una experiencia consistente.</p>
+      </div>
 
-<router-outlet></router-outlet>
+      <nav class="app-nav">
+        <a *ngIf="user.role === 'admin'" routerLink="/users" routerLinkActive="active">Usuarios</a>
+        <a routerLink="/profile" routerLinkActive="active">Mi perfil</a>
+      </nav>
+
+      <div class="user-summary">
+        <span class="summary-label">Sesion activa</span>
+        <strong>{{ user.name }}</strong>
+        <span>{{ user.email }}</span>
+        <small>{{ user.role === 'admin' ? 'Administrador' : 'Usuario' }}</small>
+      </div>
+
+      <button mat-stroked-button color="primary" type="button" (click)="logout()">Cerrar sesion</button>
+    </aside>
+
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>
+
+<ng-template #publicLayout>
+  <router-outlet></router-outlet>
+</ng-template>

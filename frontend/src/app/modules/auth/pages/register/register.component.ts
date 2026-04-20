@@ -42,10 +42,10 @@ export class RegisterComponent {
     this.loading = true;
 
     this.authService.register(payload as RegisterRequest).subscribe({
-      next: () => {
+      next: (response) => {
         this.loading = false;
         this.snackBar.open('Registro exitoso', 'Cerrar', { duration: 3000 });
-        this.router.navigate(['/users']);
+        this.router.navigate([response.user.role === 'admin' ? '/users' : '/profile']);
       },
       error: (error: HttpErrorResponse) => {
         this.loading = false;

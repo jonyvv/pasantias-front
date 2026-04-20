@@ -4,6 +4,8 @@ export interface User {
   email: string;
   role: 'user' | 'admin';
   isEmailVerified: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface LoginRequest {
@@ -31,4 +33,38 @@ export interface AuthTokens {
 export interface AuthResponse {
   user: User;
   tokens: AuthTokens;
+}
+
+export interface UsersResponse {
+  results: User[];
+  page: number;
+  limit: number;
+  totalPages: number;
+  totalResults: number;
+}
+
+export interface UserFilters {
+  page: number;
+  limit: number;
+  sortBy?: string;
+  name?: string;
+  role?: User['role'] | '';
+}
+
+export interface UpsertUserRequest {
+  name: string;
+  email: string;
+  role?: User['role'];
+  isEmailVerified?: boolean;
+  password?: string;
+}
+
+export interface UpdateProfileRequest {
+  name: string;
+  email: string;
+  password?: string;
+}
+
+export interface ChangePasswordRequest {
+  newPassword: string;
 }

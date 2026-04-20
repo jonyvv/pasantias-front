@@ -53,6 +53,11 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
+  updateCurrentUser(user: User): void {
+    this.tokenService.setUser(JSON.stringify(user));
+    this.currentUserSubject.next(user);
+  }
+
   private setSession(response: AuthResponse): void {
     this.tokenService.setTokens(response.tokens.access.token, response.tokens.refresh.token);
     this.tokenService.setUser(JSON.stringify(response.user));

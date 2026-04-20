@@ -8,8 +8,13 @@ const routes: Routes = [
   { path: 'auth', loadChildren: () => import('./modules/auth/auth.module').then((m) => m.AuthModule) },
   {
     path: 'users',
-    canActivate: [AuthGuard],
+    canActivate: [AdminGuard],
     loadChildren: () => import('./modules/users/users.module').then((m) => m.UsersModule)
+  },
+  {
+    path: 'profile',
+    canActivate: [AuthGuard],
+    loadChildren: () => import('./modules/profile/profile.module').then((m) => m.ProfileModule)
   },
   {
     path: 'products',

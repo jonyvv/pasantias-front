@@ -1,0 +1,186 @@
+.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.page-header h2 {
+  margin: 8px 0;
+  font-size: 2rem;
+}
+
+.page-header p {
+  max-width: 620px;
+  margin: 0;
+  color: #52607a;
+}
+
+.page-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ff7a00;
+  font-weight: 700;
+}
+
+.filters-card,
+.table-card {
+  border-radius: 24px;
+}
+
+.filters-card {
+  padding: 8px 12px 0;
+  overflow: hidden;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #52607a;
+  padding: 0 4px;
+}
+
+.filters-grid .mat-mdc-form-field {
+  width: 100%;
+}
+
+:host ::ng-deep .filters-grid .mat-mdc-text-field-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+}
+
+:host ::ng-deep .filters-grid .mdc-notched-outline__leading,
+:host ::ng-deep .filters-grid .mdc-notched-outline__notch,
+:host ::ng-deep .filters-grid .mdc-notched-outline__trailing {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+:host ::ng-deep .filters-grid .mdc-floating-label {
+  display: none;
+}
+
+.table-wrapper {
+  overflow: auto;
+}
+
+.table-wrapper.is-hidden {
+  display: none;
+}
+
+table {
+  width: 100%;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.role-chip {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+}
+
+:host ::ng-deep .role-chip.chip-admin.mdc-evolution-chip,
+:host ::ng-deep .role-chip.chip-admin .mdc-evolution-chip__cell,
+:host ::ng-deep .role-chip.chip-admin .mdc-evolution-chip__action {
+  background-color: #ffedd5;
+}
+
+:host ::ng-deep .role-chip.chip-admin .mdc-evolution-chip__text-label {
+  color: #c2410c;
+}
+
+:host ::ng-deep .role-chip.chip-user.mdc-evolution-chip,
+:host ::ng-deep .role-chip.chip-user .mdc-evolution-chip__cell,
+:host ::ng-deep .role-chip.chip-user .mdc-evolution-chip__action {
+  background-color: #dbeafe;
+}
+
+:host ::ng-deep .role-chip.chip-user .mdc-evolution-chip__text-label {
+  color: #1d4ed8;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  color: #46546c;
+  font-weight: 600;
+}
+
+.status-pill.verified {
+  background: rgba(34, 197, 94, 0.16);
+  color: #15803d;
+}
+
+.skeleton-panel {
+  display: grid;
+  gap: 12px;
+  padding: 4px 0 12px;
+}
+
+.skeleton-row {
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.85) 25%, rgba(241, 245, 249, 0.95) 50%, rgba(226, 232, 240, 0.85) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.3s infinite linear;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  color: #52607a;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-header,
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    flex-direction: column;
+  }
+}

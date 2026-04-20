@@ -1,0 +1,62 @@
+<section class="profile-page">
+  <header class="profile-header">
+    <span class="page-kicker">Mi perfil</span>
+    <h2>Actualiza tus datos y tu seguridad</h2>
+    <p>Mantene tus datos de contacto al dia y cambia la contrasena cuando lo necesites.</p>
+  </header>
+
+  <div class="profile-grid">
+    <mat-card class="profile-card">
+      <div class="card-heading">
+        <mat-icon>badge</mat-icon>
+        <div>
+          <h3>Datos de contacto</h3>
+          <p>Estos datos se usan para identificar tu cuenta dentro del panel.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="contactForm" class="profile-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="name" />
+          <mat-error *ngIf="contactForm.controls.name.hasError('required')">El nombre es obligatorio</mat-error>
+          <mat-error *ngIf="contactForm.controls.name.hasError('minlength')">Ingresa al menos 3 caracteres</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+          <mat-error *ngIf="contactForm.controls.email.hasError('required')">El email es obligatorio</mat-error>
+          <mat-error *ngIf="contactForm.controls.email.hasError('email')">El email no es valido</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="button" (click)="updateContact()" [disabled]="contactForm.invalid || contactLoading">
+          {{ contactLoading ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+      </form>
+    </mat-card>
+
+    <mat-card class="profile-card">
+      <div class="card-heading">
+        <mat-icon>lock</mat-icon>
+        <div>
+          <h3>Contrasena</h3>
+          <p>Define una contrasena nueva para reforzar la seguridad de tu sesion.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="passwordForm" class="profile-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Nueva contrasena</mat-label>
+          <input matInput type="password" formControlName="newPassword" />
+          <mat-error *ngIf="passwordForm.controls.newPassword.hasError('required')">La nueva contrasena es obligatoria</mat-error>
+          <mat-error *ngIf="passwordForm.controls.newPassword.hasError('minlength')">Debe tener al menos 8 caracteres</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="accent" type="button" (click)="updatePassword()" [disabled]="passwordForm.invalid || passwordLoading">
+          {{ passwordLoading ? 'Actualizando...' : 'Cambiar contrasena' }}
+        </button>
+      </form>
+    </mat-card>
+  </div>
+</section>

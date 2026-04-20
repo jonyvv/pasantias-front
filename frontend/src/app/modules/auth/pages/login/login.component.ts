@@ -36,10 +36,10 @@ export class LoginComponent {
     this.loading = true;
 
     this.authService.login(this.loginForm.getRawValue() as LoginRequest).subscribe({
-      next: () => {
+      next: (response) => {
         this.loading = false;
         this.snackBar.open('Login exitoso', 'Cerrar', { duration: 3000 });
-        this.router.navigate(['/users']);
+        this.router.navigate([response.user.role === 'admin' ? '/users' : '/profile']);
       },
       error: (error: HttpErrorResponse) => {
         this.loading = false;
