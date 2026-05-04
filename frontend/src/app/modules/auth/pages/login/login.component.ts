@@ -39,7 +39,7 @@ export class LoginComponent {
       next: (response) => {
         this.loading = false;
         this.snackBar.open('Login exitoso', 'Cerrar', { duration: 3000 });
-        this.router.navigate([response.user.role === 'admin' ? '/users' : '/profile']);
+        this.router.navigate([response.user.role === 'admin' ? '/users' : '/shop']);
       },
       error: (error: HttpErrorResponse) => {
         this.loading = false;

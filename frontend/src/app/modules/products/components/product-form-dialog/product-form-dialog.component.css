@@ -4,3 +4,24 @@
   min-width: min(100%, 520px);
   padding-top: 8px;
 }
+
+.image-upload {
+  display: grid;
+  gap: 8px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.image-upload label {
+  font-weight: 600;
+}
+
+.image-upload input {
+  padding: 12px;
+  border: 1px dashed rgba(15, 23, 42, 0.24);
+  border-radius: 12px;
+}
+
+.image-upload span {
+  color: #64748b;
+}

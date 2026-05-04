@@ -134,6 +134,16 @@ table {
   display: none;
 }
 
+:host-context(.dark-mode) ::ng-deep .filters-grid .mat-mdc-text-field-wrapper {
+  background: #111827;
+}
+
+:host-context(.dark-mode) ::ng-deep .filters-grid .mdc-notched-outline__leading,
+:host-context(.dark-mode) ::ng-deep .filters-grid .mdc-notched-outline__notch,
+:host-context(.dark-mode) ::ng-deep .filters-grid .mdc-notched-outline__trailing {
+  border-color: #475569 !important;
+}
+
 @media (max-width: 900px) {
   .page-header,
   .filters-grid {

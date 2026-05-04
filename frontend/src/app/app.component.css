@@ -2,6 +2,10 @@
   display: block;
 }
 
+.theme-root {
+  min-height: 100vh;
+}
+
 .app-shell {
   min-height: 100vh;
   display: grid;
@@ -9,6 +13,7 @@
   background:
     radial-gradient(circle at top left, rgba(255, 122, 0, 0.14), transparent 30%),
     linear-gradient(135deg, #f7f8fc 0%, #edf2f7 100%);
+  transition: background 180ms ease;
 }
 
 .app-sidebar {
@@ -18,6 +23,37 @@
   padding: 32px 24px;
   background: rgba(11, 19, 43, 0.96);
   color: #f7fbff;
+  transition: background-color 180ms ease;
+}
+
+.theme-toggle {
+  font-weight: 600;
+}
+
+.theme-toggle-public {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  z-index: 10;
+  color: #475569;
+}
+
+.theme-toggle-sidebar {
+  color: rgba(247, 251, 255, 0.86);
+}
+
+:host ::ng-deep .theme-toggle-sidebar .mdc-label {
+  color: rgba(247, 251, 255, 0.86);
+}
+
+:host ::ng-deep .theme-toggle-public .mdc-label {
+  color: inherit;
+}
+
+:host ::ng-deep .dark-mode .theme-toggle .mdc-label,
+:host ::ng-deep .dark-mode .theme-toggle-sidebar .mdc-label,
+:host ::ng-deep .dark-mode .theme-toggle-public .mdc-label {
+  color: #ffffff !important;
 }
 
 .brand-block h1 {
@@ -72,6 +108,24 @@
   padding: 32px;
 }
 
+.dark-mode .app-shell {
+  background:
+    radial-gradient(circle at top left, rgba(96, 165, 250, 0.11), transparent 32%),
+    linear-gradient(135deg, #0f172a 0%, #111827 100%);
+}
+
+.dark-mode .app-sidebar {
+  background: rgba(2, 6, 23, 0.98);
+}
+
+.dark-mode .app-content {
+  color: #e5e7eb;
+}
+
+.dark-mode .theme-toggle-public {
+  color: #e5e7eb;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -83,5 +137,10 @@
 
   .app-content {
     padding: 20px;
+  }
+
+  .theme-toggle-public {
+    top: 16px;
+    right: 24px;
   }
 }

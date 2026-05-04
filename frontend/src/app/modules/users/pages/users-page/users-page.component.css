@@ -78,6 +78,42 @@
   display: none;
 }
 
+:host-context(.dark-mode) ::ng-deep .filters-grid .mat-mdc-text-field-wrapper {
+  background: #111827;
+}
+
+:host-context(.dark-mode) ::ng-deep .filters-grid .mdc-notched-outline__leading,
+:host-context(.dark-mode) ::ng-deep .filters-grid .mdc-notched-outline__notch,
+:host-context(.dark-mode) ::ng-deep .filters-grid .mdc-notched-outline__trailing {
+  border-color: #475569 !important;
+}
+
+:host-context(.dark-mode) ::ng-deep .role-chip.mdc-evolution-chip,
+:host-context(.dark-mode) ::ng-deep .role-chip .mdc-evolution-chip__cell,
+:host-context(.dark-mode) ::ng-deep .role-chip .mdc-evolution-chip__action {
+  border-radius: 999px !important;
+}
+
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-admin.mdc-evolution-chip,
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-admin .mdc-evolution-chip__cell,
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-admin .mdc-evolution-chip__action {
+  background-color: rgba(251, 146, 60, 0.16) !important;
+}
+
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-admin .mdc-evolution-chip__text-label {
+  color: #fdba74 !important;
+}
+
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-user.mdc-evolution-chip,
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-user .mdc-evolution-chip__cell,
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-user .mdc-evolution-chip__action {
+  background-color: rgba(96, 165, 250, 0.16) !important;
+}
+
+:host-context(.dark-mode) ::ng-deep .role-chip.chip-user .mdc-evolution-chip__text-label {
+  color: #93c5fd !important;
+}
+
 .table-wrapper {
   overflow: auto;
 }

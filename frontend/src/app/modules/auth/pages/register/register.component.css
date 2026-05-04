@@ -3,27 +3,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   padding: 32px;
   background:
     radial-gradient(circle at top right, rgba(16, 185, 129, 0.18), transparent 34%),
     linear-gradient(135deg, #edf7f2 0%, #f7fafc 55%, #eef4fb 100%);
+  transition: background 180ms ease;
 }
 
 .register-shell {
   width: 100%;
-  max-width: 1180px;
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
-  backdrop-filter: blur(10px);
+  max-width: 440px;
 }
 
 .register-panel {
-  padding: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,7 +24,11 @@
 
 .register-card {
   width: 100%;
-  max-width: 440px;
+  padding: 40px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .register-card-header {
@@ -92,69 +89,48 @@
   text-decoration: underline;
 }
 
-.register-brand {
-  padding: 56px;
-  background: linear-gradient(160deg, #052e2b 0%, #0f766e 100%);
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+:host-context(.dark-mode) .register-page {
+  background:
+    radial-gradient(circle at top right, rgba(45, 212, 191, 0.13), transparent 34%),
+    linear-gradient(135deg, #0f172a 0%, #111827 100%);
 }
 
-.brand-badge {
-  width: fit-content;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+:host-context(.dark-mode) .register-card {
+  background: #1f2937;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
-.register-brand h2 {
-  margin: 0 0 18px;
-  font-size: 42px;
-  line-height: 1.08;
-}
-
-.register-brand h2 span {
+:host-context(.dark-mode) .register-eyebrow {
+  background: rgba(45, 212, 191, 0.16);
   color: #99f6e4;
 }
 
-.register-brand p {
-  margin: 0 0 28px;
-  max-width: 520px;
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.84);
+:host-context(.dark-mode) .register-card-header h1 {
+  color: #f8fafc;
 }
 
-.brand-notes {
-  display: grid;
-  gap: 16px;
+:host-context(.dark-mode) .register-card-header p,
+:host-context(.dark-mode) .register-footer {
+  color: #cbd5e1;
 }
 
-.note {
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.08);
+:host-context(.dark-mode) .register-footer a {
+  color: #5eead4;
 }
 
-.note strong,
-.note span {
-  display: block;
+:host-context(.dark-mode) ::ng-deep .mat-mdc-form-field .mdc-text-field--outlined {
+  background: #111827;
 }
 
-.note strong {
-  margin-bottom: 6px;
-  font-size: 15px;
+:host-context(.dark-mode) ::ng-deep .mat-mdc-form-field .mdc-floating-label,
+:host-context(.dark-mode) ::ng-deep .mat-mdc-form-field .mdc-text-field__input {
+  color: #e5e7eb;
 }
 
-.note span {
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 14px;
+:host-context(.dark-mode) ::ng-deep .mat-mdc-form-field .mdc-notched-outline__leading,
+:host-context(.dark-mode) ::ng-deep .mat-mdc-form-field .mdc-notched-outline__notch,
+:host-context(.dark-mode) ::ng-deep .mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: #475569;
 }
 
 mat-form-field {
@@ -168,20 +144,14 @@ mat-form-field {
 }
 
 @media (max-width: 960px) {
-  .register-shell {
-    grid-template-columns: 1fr;
+  .register-page {
+    padding: 24px;
   }
 
-  .register-brand {
-    order: -1;
-    padding: 40px 32px;
-  }
+}
 
-  .register-brand h2 {
-    font-size: 30px;
-  }
-
-  .register-panel {
-    padding: 32px 24px 40px;
+@media (max-width: 480px) {
+  .register-card {
+    padding: 32px 24px;
   }
 }

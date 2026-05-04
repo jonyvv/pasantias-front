@@ -78,7 +78,7 @@ export class UserFormDialogComponent {
     return {
       name: rawValue.name || '',
       email: rawValue.email || '',
-      ...(this.data.mode === 'create' ? { role: (rawValue.role || 'user') as User['role'] } : {}),
+      role: (rawValue.role || 'user') as User['role'],
       ...(rawValue.password ? { password: rawValue.password } : {})
     };
   }

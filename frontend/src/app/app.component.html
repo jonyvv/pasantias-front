@@ -1,14 +1,20 @@
-<ng-container *ngIf="currentUser$ | async as user; else publicLayout">
-  <div class="app-shell">
+<div class="theme-root" [class.dark-mode]="darkMode">
+  <ng-container *ngIf="currentUser$ | async as user; else publicLayout">
+    <div class="app-shell">
     <aside class="app-sidebar">
       <div class="brand-block">
         <span class="brand-kicker">ICONO</span>
-        <h1>Panel tecnico</h1>
-        <p>Gestiona usuarios y mantene tu perfil desde una experiencia consistente.</p>
+        <h1>{{ user.role === 'admin' ? 'Panel tecnico' : 'ICONO Shop' }}</h1>
+        <p *ngIf="user.role === 'admin'">Gestiona usuarios y mantene tu perfil desde una experiencia consistente.</p>
       </div>
+
+      <mat-slide-toggle class="theme-toggle theme-toggle-sidebar" [checked]="darkMode" (change)="toggleDarkMode($event.checked)">
+        Modo oscuro
+      </mat-slide-toggle>
 
       <nav class="app-nav">
         <a *ngIf="user.role === 'admin'" routerLink="/users" routerLinkActive="active">Usuarios</a>
+        <a *ngIf="user.role === 'user'" routerLink="/shop" routerLinkActive="active">Tienda</a>
         <a routerLink="/profile" routerLinkActive="active">Mi perfil</a>
         <a *ngIf="user.role === 'admin'" routerLink="/products" routerLinkActive="active">Productos</a>
       </nav>
@@ -26,9 +32,13 @@
     <main class="app-content">
       <router-outlet></router-outlet>
     </main>
-  </div>
-</ng-container>
+    </div>
+  </ng-container>
 
-<ng-template #publicLayout>
-  <router-outlet></router-outlet>
-</ng-template>
+  <ng-template #publicLayout>
+    <mat-slide-toggle class="theme-toggle theme-toggle-public" [checked]="darkMode" (change)="toggleDarkMode($event.checked)">
+      Modo oscuro
+    </mat-slide-toggle>
+    <router-outlet></router-outlet>
+  </ng-template>
+</div>

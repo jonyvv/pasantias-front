@@ -33,6 +33,12 @@
       <mat-error *ngIf="productForm.controls.stock.hasError('required')">El stock es obligatorio</mat-error>
       <mat-error *ngIf="productForm.controls.stock.hasError('min')">El stock no puede ser negativo</mat-error>
     </mat-form-field>
+
+    <div class="image-upload">
+      <label for="product-image">Foto del producto</label>
+      <input id="product-image" type="file" accept="image/*" (change)="onImageSelected($event)" />
+      <span>{{ selectedImage?.name || data.product?.imageUrl || 'Sin imagen seleccionada' }}</span>
+    </div>
   </form>
 </mat-dialog-content>
 

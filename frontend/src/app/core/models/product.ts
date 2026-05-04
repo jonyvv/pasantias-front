@@ -5,6 +5,7 @@ export interface Product {
   price: number;
   category: string;
   stock: number;
+  imageUrl?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -31,4 +32,5 @@ export interface UpsertProductRequest {
   price: number;
   category: string;
   stock: number;
+  image?: File | null;
 }

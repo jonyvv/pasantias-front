@@ -22,6 +22,6 @@ export class GuestGuard implements CanActivate {
       return true;
     }
 
-    return this.router.createUrlTree([user?.role === 'admin' ? '/users' : '/profile']);
+    return this.router.createUrlTree([user?.role === 'admin' ? '/users' : '/shop']);
   }
 }

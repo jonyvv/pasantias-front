@@ -18,6 +18,7 @@ interface ProductFormDialogData {
   styleUrls: ['./product-form-dialog.component.css']
 })
 export class ProductFormDialogComponent {
+  selectedImage: File | null = null;
   loading = false;
 
   productForm = this.fb.group({
@@ -72,6 +73,11 @@ export class ProductFormDialogComponent {
     });
   }
 
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.selectedImage = input.files?.[0] || null;
+  }
+
   private buildPayload(): UpsertProductRequest {
     const rawValue = this.productForm.getRawValue();
 
@@ -80,7 +86,8 @@ export class ProductFormDialogComponent {
       description: rawValue.description || '',
       price: Number(rawValue.price),
       category: (rawValue.category || '').trim().toLowerCase(),
-      stock: Number(rawValue.stock)
+      stock: Number(rawValue.stock),
+      image: this.selectedImage
     };
   }
 }

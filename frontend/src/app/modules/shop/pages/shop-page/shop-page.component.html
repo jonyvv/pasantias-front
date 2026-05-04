@@ -1,0 +1,96 @@
+<section class="shop-page">
+  <header class="shop-header">
+    <div>
+      <span class="page-kicker">Tienda</span>
+      <h2>Productos disponibles</h2>
+      <p>Explora el catalogo y arma tu carrito con los productos publicados.</p>
+    </div>
+
+    <form [formGroup]="filterForm" class="shop-search">
+      <mat-form-field appearance="outline">
+        <mat-label>Buscar producto</mat-label>
+        <input matInput formControlName="search" />
+      </mat-form-field>
+    </form>
+  </header>
+
+  <div class="shop-layout">
+    <div class="products-grid">
+      <mat-card class="product-card" *ngFor="let product of products">
+        <div class="product-image">
+          <img *ngIf="imageUrl(product); else noImage" [src]="imageUrl(product)" [alt]="product.name" />
+          <ng-template #noImage>
+            <mat-icon>inventory_2</mat-icon>
+          </ng-template>
+        </div>
+
+        <mat-card-content>
+          <span class="category">{{ product.category }}</span>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-meta">
+            <strong>{{ product.price | currency:'USD':'symbol':'1.0-0' }}</strong>
+            <span>{{ product.stock }} disponibles</span>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" type="button" (click)="addToCart(product)" [disabled]="product.stock <= 0">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Agregar
+          </button>
+        </mat-card-actions>
+      </mat-card>
+
+      <div *ngIf="!loading && !products.length" class="empty-shop">
+        <mat-icon>search_off</mat-icon>
+        <h3>No encontramos productos</h3>
+        <p>Proba con otra busqueda o volve mas tarde.</p>
+      </div>
+    </div>
+
+    <aside class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <span class="page-kicker">Carrito</span>
+          <h3>{{ cartCount }} items</h3>
+        </div>
+        <mat-icon>shopping_cart</mat-icon>
+      </div>
+
+      <div class="cart-items" *ngIf="cart.length; else emptyCart">
+        <div class="cart-item" *ngFor="let item of cart">
+          <div>
+            <strong>{{ item.product.name }}</strong>
+            <span>{{ item.product.price | currency:'USD':'symbol':'1.0-0' }}</span>
+          </div>
+
+          <div class="quantity-controls">
+            <button mat-icon-button type="button" (click)="decrease(item)" aria-label="Restar">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span>{{ item.quantity }}</span>
+            <button mat-icon-button type="button" (click)="addToCart(item.product)" aria-label="Sumar">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #emptyCart>
+        <div class="empty-cart">
+          <p>Tu carrito esta vacio.</p>
+        </div>
+      </ng-template>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong>{{ cartTotal | currency:'USD':'symbol':'1.0-0' }}</strong>
+      </div>
+
+      <button mat-raised-button color="primary" type="button" (click)="checkout()" [disabled]="!cart.length || checkingOut">
+        {{ checkingOut ? 'Procesando...' : 'Comprar' }}
+      </button>
+    </aside>
+  </div>
+</section>

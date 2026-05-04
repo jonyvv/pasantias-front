@@ -14,3 +14,103 @@ body {
 .mat-mdc-snack-bar-container .mdc-snackbar__surface {
   border-radius: 16px !important;
 }
+
+.dark-mode .theme-toggle .mdc-label {
+  color: #e5e7eb !important;
+}
+
+.dark-mode mat-slide-toggle.theme-toggle,
+.dark-mode mat-slide-toggle.theme-toggle label,
+.dark-mode mat-slide-toggle.theme-toggle .mdc-label {
+  color: #ffffff !important;
+}
+
+.dark-mode .page-header h2,
+.dark-mode .profile-header h2,
+.dark-mode .card-heading h3 {
+  color: #f8fafc;
+}
+
+.dark-mode .page-header p,
+.dark-mode .profile-header p,
+.dark-mode .card-heading p,
+.dark-mode .filter-label,
+.dark-mode .empty-state {
+  color: #cbd5e1;
+}
+
+.dark-mode .mat-mdc-card,
+.dark-mode .mat-mdc-table,
+.dark-mode .mat-mdc-paginator {
+  background-color: #1f2937;
+  color: #e5e7eb;
+}
+
+.dark-mode .mat-mdc-header-cell,
+.dark-mode .mat-mdc-cell {
+  color: #e5e7eb;
+  border-bottom-color: rgba(148, 163, 184, 0.22);
+}
+
+.dark-mode .mat-mdc-row:hover {
+  background-color: rgba(148, 163, 184, 0.08);
+}
+
+.dark-mode .mat-mdc-form-field .mdc-text-field--outlined,
+.dark-mode .mat-mdc-form-field .mat-mdc-text-field-wrapper,
+.dark-mode .filters-grid .mat-mdc-text-field-wrapper {
+  background-color: #111827 !important;
+}
+
+.dark-mode .mat-mdc-form-field .mdc-floating-label,
+.dark-mode .mat-mdc-form-field .mdc-text-field__input,
+.dark-mode .mat-mdc-select-value,
+.dark-mode .mat-mdc-select-arrow,
+.dark-mode .mat-mdc-paginator-range-label,
+.dark-mode .mat-mdc-paginator-icon,
+.dark-mode .mat-sort-header-arrow {
+  color: #e5e7eb;
+  fill: #e5e7eb;
+}
+
+.dark-mode .mat-mdc-form-field .mdc-notched-outline__leading,
+.dark-mode .mat-mdc-form-field .mdc-notched-outline__notch,
+.dark-mode .mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: #475569 !important;
+}
+
+.dark-mode .role-chip.mdc-evolution-chip,
+.dark-mode .role-chip .mdc-evolution-chip__cell,
+.dark-mode .role-chip .mdc-evolution-chip__action {
+  border-radius: 999px !important;
+}
+
+.dark-mode .role-chip.chip-admin.mdc-evolution-chip,
+.dark-mode .role-chip.chip-admin .mdc-evolution-chip__cell,
+.dark-mode .role-chip.chip-admin .mdc-evolution-chip__action {
+  background-color: rgba(251, 146, 60, 0.16) !important;
+}
+
+.dark-mode .role-chip.chip-admin .mdc-evolution-chip__text-label {
+  color: #fdba74 !important;
+}
+
+.dark-mode .role-chip.chip-user.mdc-evolution-chip,
+.dark-mode .role-chip.chip-user .mdc-evolution-chip__cell,
+.dark-mode .role-chip.chip-user .mdc-evolution-chip__action {
+  background-color: rgba(96, 165, 250, 0.16) !important;
+}
+
+.dark-mode .role-chip.chip-user .mdc-evolution-chip__text-label {
+  color: #93c5fd !important;
+}
+
+.dark-mode .status-pill {
+  background: rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+}
+
+.dark-mode .status-pill.verified {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
