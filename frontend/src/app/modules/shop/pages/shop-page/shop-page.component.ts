@@ -4,8 +4,10 @@ import { FormBuilder } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 
-import { Product } from 'src/app/core/models/product';
+import { Product, PRODUCT_CATEGORIES } from 'src/app/core/models/product';
+import { AuthService } from 'src/app/core/services/auth.service';
 import { ProductsService } from 'src/app/core/services/products.service';
+import { UsersService } from 'src/app/core/services/users.service';
 import { environment } from 'src/environments/environment';
 
 interface CartItem {
@@ -19,18 +21,22 @@ interface CartItem {
   styleUrls: ['./shop-page.component.css']
 })
 export class ShopPageComponent implements OnInit {
+  readonly categories = PRODUCT_CATEGORIES;
   products: Product[] = [];
   cart: CartItem[] = [];
   loading = false;
   checkingOut = false;
 
   filterForm = this.fb.group({
-    search: ['']
+    search: [''],
+    category: ['']
   });
 
   constructor(
     private fb: FormBuilder,
     private productsService: ProductsService,
+    private usersService: UsersService,
+    private authService: AuthService,
     private snackBar: MatSnackBar
   ) {}
 
@@ -40,18 +46,22 @@ export class ShopPageComponent implements OnInit {
       distinctUntilChanged()
     ).subscribe(() => this.loadProducts());
 
+    this.filterForm.controls.category.valueChanges.subscribe(() => this.loadProducts());
+
     this.loadProducts();
   }
 
   loadProducts(): void {
     this.loading = true;
     const search = this.filterForm.controls.search.value?.trim() || '';
+    const category = this.filterForm.controls.category.value || '';
 
     this.productsService.getProducts({
       page: 1,
       limit: 24,
       sortBy: 'name:asc',
-      name: search
+      name: search,
+      category
     }).subscribe({
       next: (response) => {
         this.products = response.results;
@@ -112,6 +122,7 @@ export class ShopPageComponent implements OnInit {
         this.checkingOut = false;
         this.cart = [];
         this.snackBar.open('Compra registrada correctamente', 'Cerrar', { duration: 3000 });
+        this.refreshCurrentUser();
         this.loadProducts();
       },
       error: (error: HttpErrorResponse) => {
@@ -156,5 +167,18 @@ export class ShopPageComponent implements OnInit {
         };
       })
       .filter((item): item is CartItem => !!item && item.quantity > 0);
+  }
+
+  private refreshCurrentUser(): void {
+    const currentUser = this.authService.getCurrentUser();
+
+    if (!currentUser) {
+      return;
+    }
+
+    this.usersService.getUser(currentUser.id).subscribe({
+      next: (user) => this.authService.updateCurrentUser(user),
+      error: () => undefined
+    });
   }
 }

@@ -4,7 +4,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
-import { Product, UpsertProductRequest } from 'src/app/core/models/product';
+import { Product, PRODUCT_CATEGORIES, UpsertProductRequest } from 'src/app/core/models/product';
 import { ProductsService } from 'src/app/core/services/products.service';
 
 interface ProductFormDialogData {
@@ -18,6 +18,7 @@ interface ProductFormDialogData {
   styleUrls: ['./product-form-dialog.component.css']
 })
 export class ProductFormDialogComponent {
+  readonly categories = PRODUCT_CATEGORIES;
   selectedImage: File | null = null;
   loading = false;
 
@@ -85,8 +86,9 @@ export class ProductFormDialogComponent {
       name: rawValue.name || '',
       description: rawValue.description || '',
       price: Number(rawValue.price),
-      category: (rawValue.category || '').trim().toLowerCase(),
+      category: (rawValue.category || 'tecnologia') as UpsertProductRequest['category'],
       stock: Number(rawValue.stock),
+      ...(this.data.product?.imageUrl ? { imageUrl: this.data.product.imageUrl } : {}),
       image: this.selectedImage
     };
   }

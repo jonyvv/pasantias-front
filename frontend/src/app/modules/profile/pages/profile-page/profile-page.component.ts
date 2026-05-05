@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { User, UserPurchase } from 'src/app/core/models/user';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { UsersService } from 'src/app/core/services/users.service';
 
@@ -12,6 +13,7 @@ import { UsersService } from 'src/app/core/services/users.service';
   styleUrls: ['./profile-page.component.css']
 })
 export class ProfilePageComponent implements OnInit {
+  user: User | null = null;
   contactLoading = false;
   passwordLoading = false;
 
@@ -38,10 +40,13 @@ export class ProfilePageComponent implements OnInit {
       return;
     }
 
+    this.user = user;
     this.contactForm.patchValue({
       name: user.name,
       email: user.email
     });
+
+    this.refreshProfile();
   }
 
   updateContact(): void {
@@ -60,6 +65,7 @@ export class ProfilePageComponent implements OnInit {
     this.usersService.updateProfile(user.id, this.contactForm.getRawValue() as { name: string; email: string }).subscribe({
       next: (updatedUser) => {
         this.contactLoading = false;
+        this.user = updatedUser;
         this.authService.updateCurrentUser(updatedUser);
         this.snackBar.open('Perfil actualizado correctamente', 'Cerrar', { duration: 3000 });
       },
@@ -89,6 +95,7 @@ export class ProfilePageComponent implements OnInit {
       next: () => {
         this.passwordLoading = false;
         this.passwordForm.reset();
+        this.refreshProfile();
         this.snackBar.open('Contrasena actualizada correctamente', 'Cerrar', { duration: 3000 });
       },
       error: (error: HttpErrorResponse) => {
@@ -97,6 +104,26 @@ export class ProfilePageComponent implements OnInit {
           duration: 4000
         });
       }
+    });
+  }
+
+  get purchaseHistory(): UserPurchase[] {
+    return this.user?.purchaseHistory || [];
+  }
+
+  private refreshProfile(): void {
+    const currentUser = this.authService.getCurrentUser();
+
+    if (!currentUser) {
+      return;
+    }
+
+    this.usersService.getUser(currentUser.id).subscribe({
+      next: (user) => {
+        this.user = user;
+        this.authService.updateCurrentUser(user);
+      },
+      error: () => undefined
     });
   }
 }

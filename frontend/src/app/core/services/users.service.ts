@@ -61,6 +61,12 @@ export class UsersService {
     return this.http.delete<void>(`${this.baseUrl}/${userId}`);
   }
 
+  getUser(userId: string): Observable<User> {
+    return this.http.get<User>(`${this.baseUrl}/${userId}`).pipe(
+      map((user) => this.normalizeUser(user))
+    );
+  }
+
   updateProfile(userId: string, payload: UpdateProfileRequest): Observable<User> {
     return this.http.patch<User>(`${this.baseUrl}/${userId}`, payload).pipe(
       map((user) => this.normalizeUser(user))

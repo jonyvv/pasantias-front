@@ -34,11 +34,18 @@ export class AuthService {
     this.currentUserSubject.next(null);
   }
 
-  loadUserFromStorage() {
+  loadUserFromStorage(): User | null {
+    const token = this.tokenService.getAccessToken();
     const user = this.tokenService.getUser();
-    if (user) {
-      this.currentUserSubject.next(JSON.parse(user));
+
+    if (token && user) {
+      const parsedUser = JSON.parse(user) as User;
+      this.currentUserSubject.next(parsedUser);
+      return parsedUser;
     }
+
+    this.currentUserSubject.next(null);
+    return null;
   }
 
   getToken(): string | null {

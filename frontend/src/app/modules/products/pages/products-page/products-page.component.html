@@ -24,7 +24,12 @@
       <div class="filter-field">
         <label class="filter-label" for="product-filter-category">Filtrar por categoria</label>
         <mat-form-field appearance="outline">
-          <input id="product-filter-category" matInput formControlName="category" placeholder="Ej: electronica" />
+          <mat-select id="product-filter-category" formControlName="category">
+            <mat-option value="">Todas</mat-option>
+            <mat-option *ngFor="let category of categories" [value]="category">
+              {{ category }}
+            </mat-option>
+          </mat-select>
         </mat-form-field>
       </div>
     </form>

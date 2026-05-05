@@ -59,4 +59,45 @@
       </form>
     </mat-card>
   </div>
+
+  <mat-card class="profile-card history-card">
+    <div class="card-heading">
+      <mat-icon>receipt_long</mat-icon>
+      <div>
+        <h3>Historial de compras</h3>
+        <p>Consulta tus compras anteriores y el detalle de cada pedido.</p>
+      </div>
+    </div>
+
+    <div *ngIf="purchaseHistory.length; else emptyHistory" class="history-list">
+      <div class="history-item" *ngFor="let purchase of purchaseHistory">
+        <div class="history-item-header">
+          <div>
+            <strong>{{ purchase.purchasedAt | date:'dd/MM/yyyy HH:mm' }}</strong>
+            <span>{{ purchase.items.length }} producto(s)</span>
+          </div>
+          <strong>{{ purchase.totalAmount | currency:'USD':'symbol':'1.0-0' }}</strong>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="history-products">
+          <div class="history-product" *ngFor="let item of purchase.items">
+            <div>
+              <strong>{{ item.productName }}</strong>
+              <span>{{ item.category }} · {{ item.quantity }} x {{ item.unitPrice | currency:'USD':'symbol':'1.0-0' }}</span>
+            </div>
+            <strong>{{ item.subtotal | currency:'USD':'symbol':'1.0-0' }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyHistory>
+      <div class="empty-history">
+        <mat-icon>shopping_bag</mat-icon>
+        <p>Todavia no tienes compras registradas.</p>
+      </div>
+    </ng-template>
+  </mat-card>
 </section>

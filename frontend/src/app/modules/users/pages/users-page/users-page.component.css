@@ -29,6 +29,28 @@
   font-weight: 700;
 }
 
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.stat-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #52607a;
+  font-size: 0.88rem;
+}
+
+.stat-card strong {
+  font-size: 1.6rem;
+}
+
 .filters-card,
 .table-card {
   border-radius: 24px;
@@ -212,7 +234,8 @@ table {
 
 @media (max-width: 900px) {
   .page-header,
-  .filters-grid {
+  .filters-grid,
+  .stats-strip {
     grid-template-columns: 1fr;
   }
 

@@ -11,23 +11,38 @@
         <mat-label>Buscar producto</mat-label>
         <input matInput formControlName="search" />
       </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Categoria</mat-label>
+        <mat-select formControlName="category">
+          <mat-option value="">Todas</mat-option>
+          <mat-option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </form>
   </header>
 
   <div class="shop-layout">
     <div class="products-grid">
       <mat-card class="product-card" *ngFor="let product of products">
-        <div class="product-image">
-          <img *ngIf="imageUrl(product); else noImage" [src]="imageUrl(product)" [alt]="product.name" />
-          <ng-template #noImage>
-            <mat-icon>inventory_2</mat-icon>
-          </ng-template>
+        <div class="product-image-shell">
+          <div class="product-image">
+            <img *ngIf="imageUrl(product); else noImage" [src]="imageUrl(product)" [alt]="product.name" />
+            <ng-template #noImage>
+              <mat-icon>inventory_2</mat-icon>
+            </ng-template>
+          </div>
         </div>
 
-        <mat-card-content>
-          <span class="category">{{ product.category }}</span>
-          <h3>{{ product.name }}</h3>
-          <p>{{ product.description }}</p>
+        <mat-card-content class="product-card-content">
+          <div class="product-copy">
+            <span class="category">{{ product.category }}</span>
+            <h3 [title]="product.name">{{ product.name }}</h3>
+            <p [title]="product.description">{{ product.description }}</p>
+          </div>
+
           <div class="product-meta">
             <strong>{{ product.price | currency:'USD':'symbol':'1.0-0' }}</strong>
             <span>{{ product.stock }} disponibles</span>

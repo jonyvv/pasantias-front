@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 
@@ -25,6 +25,30 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     this.authService.loadUserFromStorage();
     this.currentUser$ = this.authService.currentUser$;
+  }
+
+  @HostListener('window:storage', ['$event'])
+  onStorageChange(event: StorageEvent): void {
+    if (!event.key || !['accessToken', 'refreshToken', 'user'].includes(event.key)) {
+      return;
+    }
+
+    const user = this.authService.loadUserFromStorage();
+    const currentUrl = this.router.url;
+
+    if (!user) {
+      this.router.navigate(['/auth/login']);
+      return;
+    }
+
+    if (currentUrl.startsWith('/auth')) {
+      this.router.navigate([user.role === 'admin' ? '/users' : '/shop']);
+      return;
+    }
+
+    if (user.role !== 'admin' && (currentUrl.startsWith('/users') || currentUrl.startsWith('/products'))) {
+      this.router.navigate(['/shop']);
+    }
   }
 
   toggleDarkMode(enabled: boolean): void {

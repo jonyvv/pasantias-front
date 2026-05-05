@@ -7,7 +7,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Sort } from '@angular/material/sort';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 
-import { Product, ProductFilters } from 'src/app/core/models/product';
+import { Product, ProductFilters, PRODUCT_CATEGORIES } from 'src/app/core/models/product';
 import { ProductsService } from 'src/app/core/services/products.service';
 import { ProductConfirmDialogComponent } from '../../components/product-confirm-dialog/product-confirm-dialog.component';
 import { ProductFormDialogComponent } from '../../components/product-form-dialog/product-form-dialog.component';
@@ -18,6 +18,7 @@ import { ProductFormDialogComponent } from '../../components/product-form-dialog
   styleUrls: ['./products-page.component.css']
 })
 export class ProductsPageComponent implements OnInit {
+  readonly categories = PRODUCT_CATEGORIES;
   @ViewChild(MatPaginator) paginator?: MatPaginator;
 
   displayedColumns = ['name', 'category', 'price', 'stock', 'actions'];
@@ -48,7 +49,6 @@ export class ProductsPageComponent implements OnInit {
     ).subscribe(() => this.resetAndReload());
 
     this.filterForm.controls.category.valueChanges.pipe(
-      debounceTime(400),
       distinctUntilChanged()
     ).subscribe(() => this.resetAndReload());
 
@@ -156,7 +156,7 @@ export class ProductsPageComponent implements OnInit {
       limit: this.pageSize,
       sortBy: `${this.activeSort}:${this.activeDirection}`,
       name: name?.trim() || '',
-      category: category?.trim().toLowerCase() || ''
+      category: category || ''
     };
   }
 }

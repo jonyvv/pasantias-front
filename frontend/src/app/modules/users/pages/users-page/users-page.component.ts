@@ -24,6 +24,9 @@ export class UsersPageComponent implements OnInit {
   users: User[] = [];
   availableNames: string[] = [];
   loading = false;
+  salesTodayAmount = 0;
+  salesTodayOrders = 0;
+  salesTodayItems = 0;
   totalResults = 0;
   pageSize = 10;
   pageIndex = 0;
@@ -54,6 +57,7 @@ export class UsersPageComponent implements OnInit {
   loadUsers(): void {
     this.loading = true;
     this.loadingTimerStartedAt = Date.now();
+    this.loadSalesTodayStats();
 
     this.usersService.getUsers(this.buildFilters()).subscribe({
       next: (response) => {
@@ -169,5 +173,39 @@ export class UsersPageComponent implements OnInit {
       callback();
       this.loading = false;
     }, pendingMs);
+  }
+
+  private loadSalesTodayStats(): void {
+    this.usersService.getUsers({
+      page: 1,
+      limit: 500,
+      sortBy: 'name:asc',
+      role: 'user'
+    }).subscribe({
+      next: (response) => {
+        const today = new Date();
+        const todayPurchases = response.results
+          .flatMap((user) => user.purchaseHistory || [])
+          .filter((purchase) => {
+            const purchaseDate = new Date(purchase.purchasedAt);
+
+            return purchaseDate.getFullYear() === today.getFullYear()
+              && purchaseDate.getMonth() === today.getMonth()
+              && purchaseDate.getDate() === today.getDate();
+          });
+
+        this.salesTodayOrders = todayPurchases.length;
+        this.salesTodayAmount = todayPurchases.reduce((total, purchase) => total + purchase.totalAmount, 0);
+        this.salesTodayItems = todayPurchases.reduce(
+          (total, purchase) => total + purchase.items.reduce((itemsTotal, item) => itemsTotal + item.quantity, 0),
+          0
+        );
+      },
+      error: () => {
+        this.salesTodayOrders = 0;
+        this.salesTodayAmount = 0;
+        this.salesTodayItems = 0;
+      }
+    });
   }
 }

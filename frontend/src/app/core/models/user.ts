@@ -1,9 +1,26 @@
+export interface UserPurchaseItem {
+  productId: string;
+  productName: string;
+  category: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+  imageUrl?: string;
+}
+
+export interface UserPurchase {
+  items: UserPurchaseItem[];
+  totalAmount: number;
+  purchasedAt: string;
+}
+
 export interface User {
   id: string;
   name: string;
   email: string;
   role: 'user' | 'admin';
   isEmailVerified: boolean;
+  purchaseHistory: UserPurchase[];
   createdAt?: string;
   updatedAt?: string;
 }

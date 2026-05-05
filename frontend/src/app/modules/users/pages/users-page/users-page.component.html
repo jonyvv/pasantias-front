@@ -12,6 +12,23 @@
     </button>
   </header>
 
+  <div class="stats-strip">
+    <mat-card class="stat-card">
+      <span class="stat-label">Ventas del dia</span>
+      <strong>{{ salesTodayAmount | currency:'USD':'symbol':'1.0-0' }}</strong>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <span class="stat-label">Pedidos del dia</span>
+      <strong>{{ salesTodayOrders }}</strong>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <span class="stat-label">Items vendidos hoy</span>
+      <strong>{{ salesTodayItems }}</strong>
+    </mat-card>
+  </div>
+
   <mat-card class="filters-card">
     <form [formGroup]="filterForm" class="filters-grid">
       <div class="filter-field">

@@ -1,3 +1,9 @@
+export const PRODUCT_CATEGORIES = [
+  'tecnologia',
+  'indumentaria',
+  'electrodomesticos'
+] as const;
+
 export interface Product {
   id: string;
   name: string;
@@ -30,7 +36,8 @@ export interface UpsertProductRequest {
   name: string;
   description: string;
   price: number;
-  category: string;
+  category: typeof PRODUCT_CATEGORIES[number];
   stock: number;
+  imageUrl?: string;
   image?: File | null;
 }

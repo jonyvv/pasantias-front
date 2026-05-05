@@ -23,7 +23,11 @@
 
     <mat-form-field appearance="outline">
       <mat-label>Categoria</mat-label>
-      <input matInput formControlName="category" />
+      <mat-select formControlName="category">
+        <mat-option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </mat-option>
+      </mat-select>
       <mat-error *ngIf="productForm.controls.category.hasError('required')">La categoria es obligatoria</mat-error>
     </mat-form-field>
 
